@@ -141,7 +141,7 @@ RUN alpine_minor="v$(cut -d'.' -f1-2 /etc/alpine-release)" && \
 	"kustomize>=5.8.1-r4" \
 	"jq>=1.8.2-r0" \
 	"gnupg>=2.4.9-r1" \
-	"openssl>=3.5.9-r1" \
+	"openssl>=3.5.10-r0" \
 	"libexpat>=2.11.0-r0" \
 	"tini>=0.19.0-r3" && \
 	# Reset to the public Alpine mirrors so the SHIPPED image does not depend
