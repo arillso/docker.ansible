@@ -45,6 +45,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Document in the generated `ansible.cfg` why `host_key_checking` is disabled
   (ephemeral CI hosts) and how to re-enable it for persistent hosts.
 
+### Security
+
+- Pin `busybox`, `busybox-binsh` and `ssl_client` to `>=1.37.0-r32` so the
+  image no longer ships the base image's 1.37.0-r31 (CVE-2026-140044).
+
 ## [2026-06-19]
 
 ### Changed

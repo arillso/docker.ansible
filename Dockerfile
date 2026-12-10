@@ -143,6 +143,9 @@ RUN alpine_minor="v$(cut -d'.' -f1-2 /etc/alpine-release)" && \
 	"gnupg>=2.4.9-r1" \
 	"openssl>=3.5.10-r0" \
 	"libexpat>=2.11.0-r0" \
+	"busybox>=1.37.0-r32" \
+	"busybox-binsh>=1.37.0-r32" \
+	"ssl_client>=1.37.0-r32" \
 	"tini>=0.19.0-r3" && \
 	# Reset to the public Alpine mirrors so the SHIPPED image does not depend
 	# on the private build-time proxy — downstream `apk add` uses dl-cdn.
