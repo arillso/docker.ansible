@@ -76,7 +76,7 @@ google-auth==2.63.1
 kubernetes==37.0.1
 
 # GitLab Integration
-python-gitlab==8.6.0
+python-gitlab==9.0.1
 
 # Backup & Archive
 #tarfile-compat==0.2.0
