@@ -37,7 +37,7 @@ tomli-w==1.2.0
 tomli==2.5.0
 
 # Cryptography & Security
-cryptography==50.0.2
+cryptography==51.0.1
 paramiko==5.1.0
 bcrypt==5.0.0
 
