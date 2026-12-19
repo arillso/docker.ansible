@@ -42,11 +42,11 @@ paramiko==5.1.0
 bcrypt==5.1.0
 
 # YAML Processing
-PyYAML==6.0.4
+PyYAML==6.0.5
 ruamel.yaml==0.19.1
 
 # HTTP & Web
-urllib3>=2.8.0,<3.0.0
+urllib3>=2.8.1,<3.0.0
 #certifi==2025.1.22
 charset-normalizer==3.5.3
 idna==3.22
@@ -54,14 +54,14 @@ idna==3.22
 # Database Connectivity
 psycopg2-binary==2.9.13
 PyMySQL==1.2.4
-redis==8.2.0
+redis==8.2.1
 
 # VMware Integration
 pyvmomi==9.1.2.0
 
 # AWS Integration
 # botocore is unpinned on purpose: boto3 pins it to its own minor line.
-boto3==1.44.23
+boto3==1.45.2
 
 # Azure Integration
 azure-identity==1.27.1
@@ -70,7 +70,7 @@ azure-mgmt-network==33.2.0
 
 # Google Cloud Integration
 google-cloud-compute==1.59.0
-google-auth==2.63.5
+google-auth==2.63.7
 
 # Kubernetes Integration
 kubernetes==37.0.1
@@ -90,11 +90,11 @@ MarkupSafe==3.0.4
 
 # JSON & Data Processing
 jsonschema==4.26.0
-jsonpatch==1.48
+jsonpatch==1.49
 
 # Monitoring & Logging
 opentelemetry-exporter-otlp==1.46.1
-prometheus-client==0.26.0
+prometheus-client==0.27.0
 statsd==4.0.1
 
 # SSH & Terminal
