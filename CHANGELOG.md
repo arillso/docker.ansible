@@ -36,6 +36,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Stop pinning `botocore` separately. `boto3` already pins it to its own minor
+  line, so a missed Renovate lookup for `botocore` can no longer leave the two
+  out of sync and break the image build.
 - Resolve Python `site-packages` paths via the interpreter instead of a
   hardcoded `python3.X` directory, so the Makefile `test-local` Mitogen check
   and the container structure test no longer break on a Python minor bump.
