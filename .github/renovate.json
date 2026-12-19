@@ -4,6 +4,15 @@
         "github>arillso/.github:renovate-base#2026-12-19",
         "github>arillso/.github:renovate-alpine#2026-12-19"
     ],
+    "ignorePaths": [
+        "**/node_modules/**",
+        "**/bower_components/**",
+        "**/vendor/**",
+        "**/examples/**",
+        "**/__tests__/**",
+        "**/test/**",
+        "**/__fixtures__/**"
+    ],
     "packageRules": [
         {
             "description": "Trivy is intentionally not digest-pinned; the action resolves its scanner version from the tag.",
