@@ -47,11 +47,22 @@ jobs:
             language: python
 
     trivy:
-        name: Trivy Scan
+        # merge.yml publishes amd64 and arm64, so both get scanned here; the
+        # runner is amd64, so the arm64 build runs under QEMU.
+        name: Trivy Scan (${{ matrix.arch }})
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                arch: [amd64, arm64]
         steps:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+            - name: Set up QEMU
+              uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
+              with:
+                  platforms: arm64
 
             - name: Set up Docker Buildx
               uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -60,6 +71,7 @@ jobs:
               uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
               with:
                   context: .
+                  platforms: linux/${{ matrix.arch }}
                   push: false
                   load: true
                   tags: ansible:scan
@@ -85,12 +97,19 @@ jobs:
               if: ${{ always() && toJSON(inputs.upload-sarif) != 'false' }}
               with:
                   sarif_file: "trivy-results.sarif"
+                  # One category per arch, so the two uploads do not replace
+                  # each other in Code Scanning.
+                  category: trivy-${{ matrix.arch }}
 
             # Gating step: fails the job on fixable CRITICAL/HIGH findings.
             # Runs after the upload so results reach Code Scanning either way.
             # Only the gate honours .trivyignore; the reporting step above keeps
             # sending every finding to Code Scanning.
+            # arm64 only warns: Alpine's aarch64 builds can lag behind x86_64
+            # with security fixes, and a blocking arm64 gate would hold every
+            # release on a fix the project cannot ship. amd64 keeps blocking.
             - name: Run Trivy vulnerability scanner (gate)
+              continue-on-error: ${{ matrix.arch == 'arm64' }}
               uses: aquasecurity/trivy-action@v0.36.0
               with:
                   image-ref: "ansible:scan"
