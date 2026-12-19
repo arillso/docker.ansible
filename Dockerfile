@@ -122,11 +122,18 @@ WORKDIR /home/ansible
 # The proxy is a pull-through cache, not an archive: an exact pin breaks on
 # rebuild once Alpine rotates an old -rN out of dl-cdn, whereas `>=` lets apk
 # take the current -rN and tolerates that rotation.
+# `--upgrade` matters for packages the base image already ships (busybox,
+# ssl_client, openssl, libexpat): without it apk keeps the base image's copy as
+# long as it satisfies the lower bound, so a pin below the fixed -rN would leave
+# a vulnerable build in place. The busybox lower bound stays at the newest -rN
+# every architecture has, because Alpine does not publish the same -rN for
+# x86_64 and aarch64 at the same time; `--upgrade` then takes the fixed -rN
+# wherever it exists.
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 RUN alpine_minor="v$(cut -d'.' -f1-2 /etc/alpine-release)" && \
 	printf 'https://pkg.arillso.io/alpine/%s/main\nhttps://pkg.arillso.io/alpine/%s/community\n' \
 		"$alpine_minor" "$alpine_minor" > /etc/apk/repositories && \
-	apk add --no-cache \
+	apk add --no-cache --upgrade \
 	"python3>=3.14.11-r0" \
 	"bash>=5.3.9-r1" \
 	"git>=2.54.1-r0" \
@@ -143,9 +150,9 @@ RUN alpine_minor="v$(cut -d'.' -f1-2 /etc/alpine-release)" && \
 	"gnupg>=2.4.9-r1" \
 	"openssl>=3.5.10-r0" \
 	"libexpat>=2.11.0-r0" \
-	"busybox>=1.37.0-r34" \
-	"busybox-binsh>=1.37.0-r34" \
-	"ssl_client>=1.37.0-r34" \
+	"busybox>=1.38.0-r9" \
+	"busybox-binsh>=1.38.0-r9" \
+	"ssl_client>=1.38.0-r9" \
 	"tini>=0.19.0-r3" && \
 	# Reset to the public Alpine mirrors so the SHIPPED image does not depend
 	# on the private build-time proxy — downstream `apk add` uses dl-cdn.
