@@ -50,6 +50,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
+- Install the runtime packages with `apk add --upgrade` and move the `busybox`,
+  `busybox-binsh` and `ssl_client` pins to the 1.38 line (`>=1.38.0-r9`), so the
+  amd64 image ships 1.38.0-r12 or newer instead of the base image's 1.38.0-r9
+  (CVE-2026-124747). The arm64 image stays on 1.38.0-r9 until Alpine publishes
+  1.38.0-r12 or newer for aarch64.
 - Pin `busybox`, `busybox-binsh` and `ssl_client` to `>=1.37.0-r32` so the
   image no longer ships the base image's 1.37.0-r31 (CVE-2026-140044).
 
