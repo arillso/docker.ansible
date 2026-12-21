@@ -61,7 +61,7 @@ pyvmomi==9.1.2.0
 
 # AWS Integration
 # botocore is unpinned on purpose: boto3 pins it to its own minor line.
-boto3==1.45.2
+boto3==1.45.3
 
 # Azure Integration
 azure-identity==1.27.1
@@ -93,7 +93,7 @@ jsonschema==4.26.0
 jsonpatch==1.49
 
 # Monitoring & Logging
-opentelemetry-exporter-otlp==1.46.1
+opentelemetry-exporter-otlp==1.46.2
 prometheus-client==0.27.0
 statsd==4.0.1
 
