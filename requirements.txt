@@ -61,7 +61,7 @@ pyvmomi==9.1.2.0
 
 # AWS Integration
 # botocore is unpinned on purpose: boto3 pins it to its own minor line.
-boto3==1.45.3
+boto3==1.45.5
 
 # Azure Integration
 azure-identity==1.27.1
