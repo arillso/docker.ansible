@@ -108,8 +108,8 @@ statsd==4.0.1
 invoke==3.0.3
 
 # Time & Scheduling
-croniter==8.0.0
-apscheduler==3.11.3
+croniter==8.0.1
+apscheduler==3.11.4
 
 # File Processing
 openpyxl==3.1.5
