@@ -61,7 +61,7 @@ pyvmomi==9.1.2.0
 
 # AWS Integration
 # botocore is unpinned on purpose: boto3 pins it to its own minor line.
-boto3==1.45.7
+boto3==1.45.8
 
 # Azure Integration
 azure-identity==1.27.1
@@ -76,7 +76,7 @@ google-auth==2.63.7
 kubernetes==37.0.1
 
 # GitLab Integration
-python-gitlab==9.0.1
+python-gitlab==9.1.0
 
 # Backup & Archive
 #tarfile-compat==0.2.0
