@@ -21,4 +21,3 @@ jobs:
             dockerhub_username: sbaerlocher
         secrets:
             dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
-            github_token: ${{ secrets.GITHUB_TOKEN }}
